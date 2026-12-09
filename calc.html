@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калкулатор — Fair Odds</title>
+    <meta name="description" content="Калкулатор за fair odds и EV. Сравнете коефициентите на букмейкъра с no-vig оценките и вижте дали има стойност.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-slate-400 hover:text-emerald-600 transition-colors" aria-label="Назад">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <i class="fa-solid fa-calculator text-emerald-600 text-xl"></i>
+                <h1 class="text-xl font-bold text-slate-900">Калкулатор</h1>
+            </div>
+            <div class="text-sm text-slate-500" id="match-title">—</div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div id="no-params" class="hidden bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-md mb-6">
+            <p class="text-sm text-blue-700">
+                Няма прехвърлени данни. Отвори калкулатора от таблицата с бутона „В калкулатора".
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Fair odds (от TipsAudit) -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                <h2 class="text-lg font-semibold text-slate-900 mb-4">
+                    <i class="fa-solid fa-scale-balanced text-emerald-600 mr-2"></i>Fair (no-vig)
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-slate-600" for="fair-home">Домакин</label>
+                        <input type="text" inputmode="decimal" id="fair-home" class="w-32 px-3 py-2 border border-slate-300 rounded-md text-sm text-right font-mono focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="0.00">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-slate-600" for="fair-draw">Равен</label>
+                        <input type="text" inputmode="decimal" id="fair-draw" class="w-32 px-3 py-2 border border-slate-300 rounded-md text-sm text-right font-mono focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="0.00">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-slate-600" for="fair-away">Гост</label>
+                        <input type="text" inputmode="decimal" id="fair-away" class="w-32 px-3 py-2 border border-slate-300 rounded-md text-sm text-right font-mono focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500">
+                    Данни: TipsAudit — fair (no-vig) коефициенти
+                </div>
+            </div>
+
+            <!-- Реални коефициенти (въвежда потребителят) -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                <h2 class="text-lg font-semibold text-slate-900 mb-4">
+                    <i class="fa-solid fa-book text-blue-600 mr-2"></i>Коефициенти на букмейкър
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-slate-600" for="book-home">Домакин</label>
+                        <input type="text" inputmode="decimal" id="book-home" class="w-32 px-3 py-2 border border-slate-300 rounded-md text-sm text-right font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="0.00">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-slate-600" for="book-draw">Равен</label>
+                        <input type="text" inputmode="decimal" id="book-draw" class="w-32 px-3 py-2 border border-slate-300 rounded-md text-sm text-right font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="0.00">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm text-slate-600" for="book-away">Гост</label>
+                        <input type="text" inputmode="decimal" id="book-away" class="w-32 px-3 py-2 border border-slate-300 rounded-md text-sm text-right font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100">
+                    <label class="text-sm text-slate-600 block mb-2" for="stake">Залог (€)</label>
+                    <input type="text" inputmode="decimal" id="stake" value="10" class="w-full px-3 py-2 border border-slate-300 rounded-md text-sm font-mono focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+        </div>
+
+        <!-- Резултати -->
+        <div class="mt-6 bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                <h2 class="text-lg font-semibold text-slate-900">
+                    <i class="fa-solid fa-chart-simple text-emerald-600 mr-2"></i>Резултати
+                </h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase">Изход</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-slate-500 uppercase">Fair odds</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-slate-500 uppercase">Fair %</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-slate-500 uppercase">Book odds</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-slate-500 uppercase">EV %</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium text-slate-500 uppercase">EV (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body" class="bg-white divide-y divide-slate-200">
+                        <tr>
+                            <td colspan="6" class="px-6 py-8 text-center text-slate-400 text-sm">
+                                Въведи коефициенти на букмейкър, за да видиш стойността.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 text-xs text-slate-500">
+                EV = (fair_prob × book_odds − 1) × 100. Положителна стойност = потенциална стойност.
+            </div>
+        </div>
+
+        <div class="mt-6 flex gap-3">
+            <button onclick="resetCalc()" class="px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 transition-colors">
+                <i class="fa-solid fa-rotate-left mr-2"></i>Изчисти
+            </button>
+            <a href="index.html" class="px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
+                <i class="fa-solid fa-arrow-left mr-2"></i>Обратно към листа
+            </a>
+        </div>
+
+        <!-- Предупреждение -->
+        <div class="mt-6 bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-md">
+            <p class="text-xs text-amber-700">
+                <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                Инструментът не прави залози и не дава инвестиционна препоръка. Fair odds са оценка на пазара, не гаранция. 18+ Залагайте отговорно.
+            </p>
+        </div>
+    </main>
+
+    <script src="calc.js"></script>
+</body>
+</html>
