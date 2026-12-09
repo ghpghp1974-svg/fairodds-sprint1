@@ -1,53 +1,13 @@
-# FairOdds Sprint 1 — Daily Sheet + Calculator
+# FairOdds — Спринт 1: Дневен лист
 
-Standalone HTML/JS инструмент за daily sheet с TipsAudit данни и калкулатор за fair odds и EV.
+Автоматичен дневен лист с fair (no-vig) коефициенти от TipsAudit.
 
-## Файлове
+## Стартиране
+Отвори `index.html` в браузър. Няма нужда от build стъпка.
 
-```
-fairodds-sprint1/
-├── index.html          ← daily sheet (таблица с мачове)
-├── app.js              ← логика за daily sheet (зареждане, филтри, прехвърляне)
-├── calc.html           ← калкулатор за fair odds и EV
-├── calc.js             ← логика за калкулатора
-├── .gitignore
-└── README.md
-```
+## Структура
+- `index.html` — UI (Tailwind CDN)
+- `app.js` — кеширане (localStorage, TTL 10 мин), филтри, рендер
 
-## Калкулатор (calc.html)
-
-Приема параметри от URL:
-```
-calc.html?h=Домакин&a=Гост&oh=2.10&od=3.40&oa=3.60
-```
-
-### Изчисления
-
-1. **Fair odds → вероятности**: `P = 1/odds`, нормализирани до сума 1
-2. **EV %**: `(fair_prob × book_odds − 1) × 100`
-3. **EV €**: `EV% × stake / 100`
-
-### Цветово кодиране
-
-- 🟢 Зелено — положителен EV (потенциална стойност)
-- 🔴 Червено — отрицателен EV
-
-## Свързване с daily sheet
-
-В `app.js`:
-```javascript
-function sendToCalculator(home, away, oh, od, oa) {
-    window.location.href = `calc.html?h=${encodeURIComponent(home)}&a=${encodeURIComponent(away)}&oh=${oh}&od=${od}&oa=${oa}`;
-}
-```
-
-## Деплой
-
-Статични HTML файлове — качи на всякакъв статичен хостинг:
-- Vercel (drag-and-drop)
-- Netlify (drag-and-drop)
-- GitHub Pages
-
-## 18+ Залагайте отговорно
-
-Инструментът не прави залози и не дава инвестиционна препоръка.
+## Атрибуция
+Data: TipsAudit — fair (no-vig) коефициенти. Данните са без гаранция.
